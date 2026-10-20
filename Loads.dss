@@ -1,0 +1,40 @@
+! ============================================================
+! Loads.dss
+! IEEE 13-Bus Test Feeder - spot loads
+! kW/kVAr per phase match the published IEEE 13-Node Test
+! Feeder load table. Model codes: 1=constant P,Q  2=constant Z
+! 5=constant I (OpenDSS Load "model" property).
+! Every load is assigned Daily=DailyShape (see LoadShape_Daily.dss)
+! so the 24-hour time-series simulation scales these values
+! hour by hour. This daily shape is OUR assumption - see README.
+! ============================================================
+
+! ---- Bus 634 (0.48 kV side, downstream of step-down xfmr) - Wye, constant P ----
+New Load.L634_A Bus1=634.1.4 Phases=1 Conn=Wye Model=1 kV=0.277 kW=160 kvar=110 Daily=DailyShape
+New Load.L634_B Bus1=634.2.4 Phases=1 Conn=Wye Model=1 kV=0.277 kW=120 kvar=90  Daily=DailyShape
+New Load.L634_C Bus1=634.3.4 Phases=1 Conn=Wye Model=1 kV=0.277 kW=120 kvar=90  Daily=DailyShape
+
+! ---- Bus 645 - Wye, constant P (phase B only) ----
+New Load.L645_B Bus1=645.2.4 Phases=1 Conn=Wye Model=1 kV=2.401 kW=170 kvar=125 Daily=DailyShape
+
+! ---- Bus 646 - Delta, constant Z (phase B-C only) ----
+New Load.L646_BC Bus1=646.2.3 Phases=1 Conn=Delta Model=2 kV=4.16 kW=230 kvar=132 Daily=DailyShape
+
+! ---- Bus 652 - Wye, constant Z (phase A only) ----
+New Load.L652_A Bus1=652.1.4 Phases=1 Conn=Wye Model=2 kV=2.401 kW=128 kvar=86 Daily=DailyShape
+
+! ---- Bus 671 - Delta, constant P, balanced across 3 phases ----
+New Load.L671_ABC Bus1=671.1.2.3 Phases=3 Conn=Delta Model=1 kV=4.16 kW=1155 kvar=660 Daily=DailyShape
+! (385/220 kW/kVAr per phase x3 = 1155/660 total, entered as one balanced 3-phase load;
+!  split into 3 separate 1-phase Delta loads if you want to unbalance it further)
+
+! ---- Bus 675 - Wye, constant P, all 3 phases (unbalanced) ----
+New Load.L675_A Bus1=675.1.4 Phases=1 Conn=Wye Model=1 kV=2.401 kW=485 kvar=190 Daily=DailyShape
+New Load.L675_B Bus1=675.2.4 Phases=1 Conn=Wye Model=1 kV=2.401 kW=68  kvar=60  Daily=DailyShape
+New Load.L675_C Bus1=675.3.4 Phases=1 Conn=Wye Model=1 kV=2.401 kW=290 kvar=212 Daily=DailyShape
+
+! ---- Bus 692 - Delta, constant I (phase C only) ----
+New Load.L692_C Bus1=692.3.1 Phases=1 Conn=Delta Model=5 kV=4.16 kW=170 kvar=151 Daily=DailyShape
+
+! ---- Bus 611 - Wye, constant I (phase C only) ----
+New Load.L611_C Bus1=611.3.4 Phases=1 Conn=Wye Model=5 kV=2.401 kW=170 kvar=80 Daily=DailyShape

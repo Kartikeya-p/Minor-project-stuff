@@ -1,0 +1,18 @@
+! ============================================================
+! Transformers.dss
+! ------------------------------------------------------------
+! Substation: modeled as a stiff Vsource directly at bus 650,
+! 4.16 kV, 1.0 pu (a common, clearly-labelled simplification -
+! the official test feeder sometimes adds an explicit 115/4.16 kV
+! substation transformer with a specified short-circuit MVA;
+! add one here later if your guide wants that extra realism).
+!
+! Step-down transformer 633->634: 500 kVA, 4.16 kV(Wye) / 0.48 kV(Wye).
+! %R and Xhl values below are the commonly published parameters
+! for this transformer in the IEEE 13-bus test feeder - cross-
+! check against your official IEEE13Nodeckt.dss for exactness.
+! ============================================================
+
+New Transformer.XFM1 Phases=3 Windings=2 Xhl=2.0
+~ Wdg=1 Bus=633 Conn=Wye kV=4.16 kVA=500 %R=0.55
+~ Wdg=2 Bus=634 Conn=Wye kV=0.48 kVA=500 %R=0.55
