@@ -1,0 +1,2 @@
+PeakUncoordinated_kW,PeakGA_Estimated_kW,PeakReductionPercent,RangeUncoordinated_kW,RangeGA_kW,RangeReductionPercent,StdUncoordinated_kW,StdGA_kW,Fitness,ExitFlag,RequiredEnergy_kWh,DeliveredEnergy_kWh,UnmetEnergy_kWh
+3903.4967076267,3863.11014373894,1.03462528375782,1383.4123641758,1343.02580028804,2.91934385824441,410.181449817146,397.709394779959,0.369666869610492,1,238.832145026175,238.832145026175,0

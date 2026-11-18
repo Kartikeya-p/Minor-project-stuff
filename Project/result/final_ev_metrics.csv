@@ -1,0 +1,8 @@
+Metric,Uncoordinated,GA_Coordinated
+Maximum feeder demand (kW),3627.86192919903,3587.77480355321
+Minimum feeder demand (kW),3567.02220123166,3567.02220123166
+Feeder demand range (kW),60.83972796737,20.7526023215501
+Peak EV charging demand (kW),56.9649909856728,19.8216354839118
+EV energy over recorded hours (kWh),238.832145026175,238.832145026175
+Minimum voltage (p.u.),0.960333554383765,0.960404524154687
+Maximum voltage (p.u.),1.05604972174745,1.05604972174745
