@@ -1,8 +1,0 @@
-! ============================================================
-! Capacitors.dss
-! Standard IEEE 13-bus shunt capacitor banks (commonly published
-! values - cross-check against the official file for exactness).
-! ============================================================
-
-New Capacitor.Cap675 Bus1=675.1.2.3 Phases=3 kV=4.16 kvar=600   ! 200 kVAr/phase
-New Capacitor.Cap611 Bus1=611.3     Phases=1 kV=2.401 kvar=100  ! phase C only
